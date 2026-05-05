@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Equipos</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f3c4d, #274b63);
+            font-family: Arial;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #ffffff10;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            width: 220px;
+            padding: 20px;
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .shield-container {
+            width: 120px;
+            height: 120px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shield-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0px 5px 10px rgba(0,0,0,0.5));
+        }
+
+        .team-name {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>Equipos</h1>
+
+<div class="container">
+    {% for team in teams %}
+        <a href="{% url 'team-detail' team.id %}" class="card">
+            
+            <div class="shield-container">
+                <img src="{{ team.shield.url }}">
+            </div>
+
+            <div class="team-name">
+                {{ team.name }}
+            </div>
+
+        </a>
+    {% endfor %}
+</div>
+
+</body>
+</html>
